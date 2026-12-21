@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>terrPractice4</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #10131d radial-gradient(#292d40 1px, transparent 1px) center / 24px 24px;
+      color: #f5f6ff;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+    main {
+      width: min(94%, 52rem);
+      padding: 3rem 0;
+      background: radial-gradient(ellipse, #10131d 42%, transparent 72%);
+    }
+    svg { width: 116px; }
+    h1 {
+      font-size: clamp(1.6rem, 7vw, 4rem);
+      letter-spacing: -0.05em;
+      margin: 0.4em 0 0.2em;
+    }
+    p {
+      color: #71edc6;
+      font: 1rem/1.6 Consolas, monospace;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 120 124" aria-hidden="true">
+      <defs><g id="layer">
+        <path fill="#845af5" d="M6 32 60 60 60 76 6 48Z"/>
+        <path fill="#5036ae" d="M60 60 114 32 114 48 60 76Z"/>
+        <path fill="#b9a2ff" d="M6 32 60 4 114 32 60 60Z"/>
+      </g></defs>
+      <use href="#layer" y="46"/>
+      <use href="#layer" y="23"/>
+      <use href="#layer"/>
+      <path d="M43 32 55 39 77 25" stroke="#241845" stroke-width="6"
+            stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+    <h1>terrPractice4 v1</h1>
+    <p>Docker + Nginx</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# Terraform — локальные зависимости и кеш
+.terraform/
+
+# Terraform — файлы состояния
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Terraform — сохранённые планы
+*.tfplan
+tfplan
+
+# Terraform — локальные переменные
+*.tfvars
+*.tfvars.json
+
+# Terraform — логи ошибок
+crash.log
+crash.*.log
+
+# SSH — приватные ключи
+id_ed25519
+id_rsa
+*.pem
+*.ppk
+
+# Переменные окружения
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Windows
+Thumbs.db
+Desktop.ini
