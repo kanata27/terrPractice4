@@ -1,4 +1,4 @@
-ame: terr4practice
+name: terr4practice
 
 on:
     workflow_dispatch:
