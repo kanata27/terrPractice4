@@ -47,4 +47,6 @@ jobs:
             run: terraform validate
 
           - name: where i am?
-            run: pwd
+            run: |
+              pwd
+              tree
