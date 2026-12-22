@@ -45,3 +45,6 @@ jobs:
 
           - name: Terraform code validation
             run: terraform validate
+
+          - name: Terraform plan
+            run: terraform plan
