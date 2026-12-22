@@ -46,8 +46,11 @@ jobs:
           - name: Terraform code validation
             run: terraform validate
 
-          - name: cd to infra dir
-            run: cd ./infra
+          - name: cd to infra dir and check location
+            run: | 
+              cd ./infra
+              pwd
+              tree
 
           - name: Terraform plan
             run: terraform plan
