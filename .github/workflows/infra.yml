@@ -49,19 +49,18 @@ jobs:
           - name: Terraform code validation
             run: terraform validate
 
-          - name: cd to infra dir and check location
-            run: | 
-              pwd
-              tree
-
           - name: Terraform plan + saving plan
-            run: terraform plan -out=tfplan # вот тут непонятно, какой именно файл и какое разрешение будет
+            run: terraform plan -out=tfplan
+
+          - name: cd to infra dir and check location
+            run: ls -la        
 
           - name: Upload artifact
             uses: actions/upload-artifact@v7
             with:
               name: terraform-plan-${{github.sha}}
               path: tfplan
+
 
 
     apply_infra:
