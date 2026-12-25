@@ -61,7 +61,7 @@ jobs:
             uses: actions/upload-artifact@v7
             with:
               name: terraform-plan-${{github.sha}}
-              path: tfplan
+              path: /home/runner/work/terrPractice4/terrPractice4/infra/tfplan
 
 
 
