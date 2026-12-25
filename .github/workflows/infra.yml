@@ -17,7 +17,7 @@ permissions:
       contents: read
 
 jobs:
-    create_infra:
+    plan_infra:
         runs-on: ubuntu-latest
         defaults:
           run:
@@ -56,3 +56,29 @@ jobs:
 
           - name: Terraform plan
             run: terraform plan
+
+
+    apply_infra:
+      runs-on: ubuntu-latest
+      needs: plan_infra
+      environment: production
+      defaults:
+        run:
+          working-directory: ./infra
+
+      steps:
+        - name: Git clone the repository
+          uses: actions/checkout@v7
+
+        - name: configure aws credentials
+          uses: aws-actions/configure-aws-credentials@v6.3.3
+          with:
+              role-to-assume: arn:aws:iam::796303380157:role/terrPractice4-github-actions
+              role-session-name: GitHub_to_AWS_via_FederatedOIDC
+              aws-region: ${{ env.AWS_REGION }} 
+
+        - name: Check aws credentials
+          run: aws sts get-caller-identity
+        
+      
+      
