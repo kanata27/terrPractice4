@@ -52,8 +52,10 @@ jobs:
           - name: Terraform plan + saving plan
             run: terraform plan -out=tfplan
 
-          - name: cd to infra dir and check location
-            run: ls -la        
+          - name: check location
+            run: | 
+              ls -la
+              pwd
 
           - name: Upload artifact
             uses: actions/upload-artifact@v7
