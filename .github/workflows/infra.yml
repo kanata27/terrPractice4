@@ -27,7 +27,7 @@ jobs:
           - name: Git clone the repository
             uses: actions/checkout@v7
 
-          - name: configure aws credentials
+          - name: configure aws credentials to plan 
             uses: aws-actions/configure-aws-credentials@v6.3.3
             with:
                 role-to-assume: arn:aws:iam::796303380157:role/terrPractice4-github-actions
@@ -70,10 +70,10 @@ jobs:
         - name: Git clone the repository
           uses: actions/checkout@v7
 
-        - name: configure aws credentials
+        - name: configure aws credentials to apply
           uses: aws-actions/configure-aws-credentials@v6.3.3
           with:
-              role-to-assume: arn:aws:iam::796303380157:role/terrPractice4-github-actions
+              role-to-assume: arn:aws:iam::796303380157:role/terrPractice4-apply
               role-session-name: GitHub_to_AWS_via_FederatedOIDC
               aws-region: ${{ env.AWS_REGION }} 
 
