@@ -10,7 +10,7 @@ on:
       
 
 env:
-    AWS_REGION : eu-central-1
+    AWS_REGION: eu-central-1
 
 permissions:
       id-token: write
@@ -54,8 +54,14 @@ jobs:
               pwd
               tree
 
-          - name: Terraform plan
-            run: terraform plan
+          - name: Terraform plan + saving plan
+            run: terraform plan -out=tfplan # вот тут непонятно, какой именно файл и какое разрешение будет
+
+          - name: Upload artifact
+            uses: actions/upload-artifact@v7
+            with:
+              name: terraform-plan-${{github.sha}}
+              path: tfplan
 
 
     apply_infra:
@@ -79,6 +85,29 @@ jobs:
 
         - name: Check aws credentials
           run: aws sts get-caller-identity
-        
-      
+
+        - name: Download plan artifact
+          uses: actions/upload-artifact@v7
+          with:
+            name: terraform-plan-${{github.sha}}
+            path: tfplan
+
+        - name: Check ls
+          run: ls -la
+
+
+        - name: terraform installation
+          run: |
+            wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+            echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+            sudo apt update && sudo apt install terraform
+              
+        - name: Recursive formatting check
+          run: terraform fmt -recursive -diff
+
+        - name: Terraform init w/ s3 backend
+          run: terraform init                    
+
+        - name: Terraform plan 
+          run: terraform plan tfplan
       
