@@ -27,7 +27,7 @@ jobs:
           - name: Git clone the repository
             uses: actions/checkout@v7
 
-          - name: configure aws credentials to plan 
+          - name: Configure aws credentials to plan 
             uses: aws-actions/configure-aws-credentials@v6.3.3
             with:
                 role-to-assume: arn:aws:iam::796303380157:role/terrPractice4-github-actions
@@ -52,18 +52,8 @@ jobs:
           - name: Terraform plan + saving plan
             run: terraform plan -out=aws.tfplan
 
-          - name: check location
-            run: | 
-              ls -la
-              pwd
-
-          - name: Upload artifact
-            uses: actions/upload-artifact@v7
-            with:
-              name: terraform-plan-${{github.sha}}
-              path: infra/aws.tfplan
-              if-no-files-found: error
-
+          - name: AWS Copy local aws.tfplan to S3 aws bucket
+            run: aws s3 cp aws.tfplan s3://terraform-practice4-backend-k7m4/terrPractice4/plans/${{ github.run_id }}/aws.tfplan
 
 
 
@@ -84,20 +74,7 @@ jobs:
           with:
               role-to-assume: arn:aws:iam::796303380157:role/terrPractice4-apply
               role-session-name: GitHub_to_AWS_via_FederatedOIDC
-              aws-region: ${{ env.AWS_REGION }} 
-
-        - name: Check aws credentials
-          run: aws sts get-caller-identity
-
-        - name: Download plan artifact
-          uses: actions/download-artifact@v8
-          with:
-            name: terraform-plan-${{github.sha}}
-            path: ./infra
-
-        - name: Check ls
-          run: ls -la
-
+              aws-region: ${{ env.AWS_REGION }}
 
         - name: terraform installation
           run: |
@@ -111,6 +88,9 @@ jobs:
         - name: Terraform init w/ s3 backend
           run: terraform init                    
 
+        - name: AWS copy aws.tfplan from S3 bucket 
+          run: aws s3 cp  aws.tfplan
+
         - name: Terraform plan
-          run: terraform show aws.tfplan
+          run: terraform show aws.tfplan s3://terraform-practice4-backend-k7m4/terrPractice4/plans/${{ github.run_id }}/aws.tfplan
       
