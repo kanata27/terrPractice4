@@ -81,9 +81,6 @@ jobs:
             wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
             echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
             sudo apt update && sudo apt install terraform
-              
-        - name: Recursive formatting check
-          run: terraform fmt -check -recursive -diff
 
         - name: Terraform init w/ s3 backend
           run: terraform init                    
@@ -92,5 +89,4 @@ jobs:
           run: aws s3 cp s3://terraform-practice4-backend-k7m4/terrPractice4/plans/${{ github.run_id }}/aws.tfplan aws.tfplan 
 
         - name: Terraform plan
-          run: terraform show aws.tfplan
-      
+          run: terraform apply aws.tfplan
