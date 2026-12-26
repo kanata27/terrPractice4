@@ -89,8 +89,8 @@ jobs:
           run: terraform init                    
 
         - name: AWS copy aws.tfplan from S3 bucket 
-          run: aws s3 cp  aws.tfplan
+          run: aws s3 cp s3://terraform-practice4-backend-k7m4/terrPractice4/plans/${{ github.run_id }}/aws.tfplan aws.tfplan 
 
         - name: Terraform plan
-          run: terraform show aws.tfplan s3://terraform-practice4-backend-k7m4/terrPractice4/plans/${{ github.run_id }}/aws.tfplan
+          run: terraform show aws.tfplan
       
