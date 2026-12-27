@@ -32,7 +32,7 @@ jobs:
             run: docker image build --tag terrpractice4-${{ github.sha }} .  # Тут run, значит работает дефолт дир в /app/
 
           - name: Run new docker image from previous step
-            run: docker run --name terrpractice4-web -p 8080:80 -d --restart unless-stopped terrpractice4-${{ github.sha }}
+            run: docker run --name terrpractice4-web -p 8080:80 -d terrpractice4-${{ github.sha }}
 
           - name: Check containers processes
             run: docker ps -a
