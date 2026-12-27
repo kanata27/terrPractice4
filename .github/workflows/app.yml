@@ -30,13 +30,13 @@ jobs:
             uses: actions/checkout@v7
 
           - name: Build Docker Image from /app/
-            run: docker image build --tag terrpractice4:${{ github.sha }} .  # Тут run, значит работает дефолт дир в /app/
+            run: docker image build --tag ghcr.io/kanata27/terrpractice4:${{ github.sha }} .  # Тут run, значит работает дефолт дир в /app/
 
           - name: Docker tag to latest
-            run: docker tag terrpractice4:${{ github.sha }} terrpractice4:latest
+            run: docker tag ghcr.io/kanata27/terrpractice4:${{ github.sha }} ghcr.io/kanata27/terrpractice4:latest
 
           - name: Run new docker image from previous step
-            run: docker run --name terrpractice4-web -p 8080:80 -d terrpractice4:${{ github.sha }}
+            run: docker run --name terrpractice4-web -p 8080:80 -d ghcr.io/kanata27/terrpractice4:${{ github.sha }}
 
           - name: Check containers processes
             run: docker ps -a
