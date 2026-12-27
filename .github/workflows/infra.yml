@@ -1,13 +1,13 @@
-name: terr4practice
+name: Infrastructure plan and build
 
 on:
     workflow_dispatch:
     push:
-      branches: 
+      branches:
         - main
       paths:
         - 'infra/**'   # тут ИМЕННО две ** чтобы рекурсивно можно было тригеррить
-      
+
 
 env:
     AWS_REGION: eu-central-1
@@ -27,24 +27,24 @@ jobs:
           - name: Git clone the repository
             uses: actions/checkout@v7
 
-          - name: Configure aws credentials to plan 
+          - name: Configure aws credentials to plan
             uses: aws-actions/configure-aws-credentials@v6.3.3
             with:
                 role-to-assume: arn:aws:iam::796303380157:role/terrPractice4-github-actions
                 role-session-name: GitHub_to_AWS_via_FederatedOIDC
-                aws-region: ${{ env.AWS_REGION }}                
+                aws-region: ${{ env.AWS_REGION }}
 
           - name: terraform installation
             run: |
               wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
               echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
               sudo apt update && sudo apt install terraform
-              
+
           - name: Recursive formatting check
             run: terraform fmt -check -recursive -diff
 
           - name: Terraform init w/ s3 backend
-            run: terraform init                    
+            run: terraform init
 
           - name: Terraform code validation
             run: terraform validate
@@ -83,10 +83,10 @@ jobs:
             sudo apt update && sudo apt install terraform
 
         - name: Terraform init w/ s3 backend
-          run: terraform init                    
+          run: terraform init
 
-        - name: AWS copy aws.tfplan from S3 bucket 
-          run: aws s3 cp s3://terraform-practice4-backend-k7m4/terrPractice4/plans/${{ github.run_id }}/aws.tfplan aws.tfplan 
+        - name: AWS copy aws.tfplan from S3 bucket
+          run: aws s3 cp s3://terraform-practice4-backend-k7m4/terrPractice4/plans/${{ github.run_id }}/aws.tfplan aws.tfplan
 
         - name: Terraform apply
           run: terraform apply aws.tfplan

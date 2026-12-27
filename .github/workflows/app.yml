@@ -29,7 +29,7 @@ jobs:
             uses: actions/checkout@v7
 
           - name: Build Docker Image from /app/
-            run: docker image build --tag terrpractice4-${{ github.sha }} .    # Тут run, значит работает дефолт дир в /app/
+            run: docker image build --tag terrpractice4-${{ github.sha }} .  # Тут run, значит работает дефолт дир в /app/
 
           - name: Run new docker image from previous step
             run: docker run --name terrpractice4-web -p 8080:80 -d --restart unless-stopped terrpractice4-${{ github.sha }}
@@ -37,7 +37,7 @@ jobs:
           - name: Check containers processes
             run: docker ps -a
 
-          - name: Check container availability
+          - name: Check container availability         # Тут порт 8080 это порт на GitHub Runner, не AWS
             run: |
               curl -fsS http://localhost:8080 | grep -F "Application version: 2.0"
 
