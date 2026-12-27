@@ -70,3 +70,8 @@ jobs:
 
           - name: Docker images list
             run: docker images
+
+          - name: Docker push new images
+            run: |
+              docker push ghcr.io/kanata27/terrpractice4:latest
+              docker push ghcr.io/kanata27/terrpractice4:${{ github.sha }}
