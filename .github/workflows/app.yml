@@ -1,0 +1,38 @@
+name: Application CI/CD
+
+on:  # Ручной запуск + при пуше в Main конкретно когда поменяется содержимое в /app
+    workflow_dispatch: 
+    push:
+      branches: 
+        - main
+      paths:
+        - 'app/**'
+      
+
+env:
+    AWS_REGION: eu-central-1
+
+permissions:
+      id-token: write
+      contents: read
+
+jobs:
+    build_and_push:
+        runs-on: ubuntu-latest
+        defaults:
+          run:
+            working-directory: ./app          # Не распространяется на uses !!!!!!!!! Там нужно явно путь прописывать
+                                              # по дефолту мы находимся в корне terrPractice4/ 
+
+        steps:
+          - name: Git clone the repository
+            uses: actions/checkout@v7
+
+          - name: Build Docker Image from /app/
+            run: docker image build --tag terrPractice4-${{ github.sha }} .    # Тут run, значит работает дефолт дир в /app/
+
+          - name: Run new docker image from previous step
+            run: docker run --name terrpractice4-web -p 8080:80 -d --restart unless-stopped terrPractice4-${{ github.sha }}
+
+          - name: Check containers processes
+            run: docker ps -a

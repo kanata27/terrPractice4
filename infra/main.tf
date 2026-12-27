@@ -40,7 +40,7 @@ resource "aws_instance" "terrPractice4" {
   key_name                    = aws_key_pair.ssh_connect.key_name
   subnet_id                   = module.network.subnet_id
   vpc_security_group_ids      = [aws_security_group.terrPractice4.id]
-
+  
   tags = {
     Name = var.name_for_all_objects
   }
