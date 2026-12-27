@@ -1,13 +1,13 @@
 name: Application CI/CD
 
 on:  # Ручной запуск + при пуше в Main конкретно когда поменяется содержимое в /app
-    workflow_dispatch: 
+    workflow_dispatch:
     push:
-      branches: 
+      branches:
         - main
       paths:
         - 'app/**'
-      
+
 
 env:
     AWS_REGION: eu-central-1
@@ -22,7 +22,7 @@ jobs:
         defaults:
           run:
             working-directory: ./app          # Не распространяется на uses !!!!!!!!! Там нужно явно путь прописывать
-                                              # по дефолту мы находимся в корне terrPractice4/ 
+                                              # по дефолту мы находимся в корне terrPractice4/
 
         steps:
           - name: Git clone the repository
@@ -36,3 +36,10 @@ jobs:
 
           - name: Check containers processes
             run: docker ps -a
+
+          - name: Check container availability
+            run: |
+              curl -fsS http://localhost:8080 | grep -F "Application version: 2.0"
+
+          - name: Docker remove container
+            run: docker rm -f terrpractice4-web
