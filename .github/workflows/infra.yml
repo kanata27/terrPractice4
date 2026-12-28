@@ -1,4 +1,4 @@
-name: Infrastructure plan and build
+name: Infrastructure plan and
 
 on:
     workflow_dispatch:

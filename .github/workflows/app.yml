@@ -41,7 +41,7 @@ jobs:
           - name: Check containers processes
             run: docker ps -a
 
-          - name: Check container availability
+          - name: Check container in local availability
             run: |
               curl -fsS \
                 --retry 10 \
